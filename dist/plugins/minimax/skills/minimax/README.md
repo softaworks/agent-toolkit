@@ -1,20 +1,20 @@
 # MiniMax Skill
 
-Configure MiniMax-M3.1-Flash and MiniMax-M3 with the correct protocol, regional API base, capability, reasoning, and token-pricing guidance.
+Configure MiniMax-M4, MiniMax-M3.1-Flash, and MiniMax-M3 with the correct protocol, regional API base, capability, reasoning, and token-pricing guidance.
 
 ## When to Use
 
 Use this skill when a request mentions:
 
 - MiniMax API configuration
-- `MiniMax-M3.1-Flash` or `MiniMax-M3`
+- `MiniMax-M4`, `MiniMax-M3.1-Flash`, or `MiniMax-M3`
 - Global or China-region MiniMax endpoints
 - MiniMax model capabilities, reasoning behavior, or cost estimates
 - Preserving an existing `MiniMax-M2.7` configuration
 
 ## What It Covers
 
-- Flash-first active model selection with M3 as the second active choice
+- Flash-first model selection with M4 for flagship workloads and M3 for optional thinking
 - Preservation of explicit saved, custom, and legacy model IDs
 - Global and China-region endpoint families
 - Chat Completions, native Responses, and Anthropic Messages protocol guidance
