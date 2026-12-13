@@ -212,14 +212,16 @@ Does the Skill follow official format requirements? **Special focus on descripti
 
 | Score | Criteria |
 |-------|----------|
-| 0-5 | Missing frontmatter or invalid format |
+| 0-5 | Invalid frontmatter, or no description on a skill Claude should invoke on its own |
 | 6-10 | Has frontmatter but description is vague or incomplete |
 | 11-13 | Valid frontmatter, description has WHAT but weak on WHEN |
 | 14-15 | Perfect: comprehensive description with WHAT, WHEN, and trigger keywords |
 
 **Frontmatter requirements**:
-- `name`: lowercase, alphanumeric + hyphens only, ≤64 characters
-- `description`: **THE MOST CRITICAL FIELD** — determines if skill gets used at all
+- `name`: optional (defaults to the directory name); when set, lowercase, alphanumeric + hyphens only, ≤64 characters
+- `description`: recommended, and **THE MOST CRITICAL FIELD** for skills Claude invokes on its own. Put the key use case first: the skill listing truncates `description` plus `when_to_use` at 1,536 characters
+- `when_to_use`: optional extra trigger phrases; counts toward the same 1,536-character cap
+- `disable-model-invocation: true`: the description is not in context at all, so do not score the description for triggering on these skills; judge the body and `argument-hint` instead
 
 ---
 
@@ -487,7 +489,7 @@ Consider edge cases.
 - **NEVER** overlook missing anti-patterns — if there's no NEVER list, that's a significant gap
 - **NEVER** assume all procedures are valuable — distinguish domain-specific from generic
 - **NEVER** undervalue the description field — poor description = skill never gets used
-- **NEVER** put "when to use" info only in the body — Agent only sees description before loading
+- **NEVER** put "when to use" info only in the body of a skill Claude invokes on its own — Agent only sees description before loading
 
 ---
 
@@ -629,7 +631,8 @@ Fix: Specific NEVER list with concrete examples and non-obvious reasons
 ```
 Symptom: Great content but skill rarely gets activated
 Root cause: Description is vague, missing keywords, or lacks trigger scenarios
-Fix: Description must answer WHAT, WHEN, and include KEYWORDS
+Not applicable: skills with `disable-model-invocation: true` (their description is not in context)
+Fix: Description must answer WHAT, WHEN, and include KEYWORDS, with the key use case first
      "Use when..." + specific scenarios + searchable terms
 
 Example fix:
@@ -691,7 +694,8 @@ Fix: High freedom for creative (principles, not steps)
 │                                                                         │
 │  SPECIFICATION (description is critical!):                              │
 │    [ ] Valid YAML frontmatter                                           │
-│    [ ] name: lowercase, ≤64 chars                                       │
+│    [ ] name (if set): lowercase, ≤64 chars                              │
+│    [ ] key use case first in description (1,536-char listing cap)       │
 │    [ ] description answers: WHAT does it do?                            │
 │    [ ] description answers: WHEN should it be used?                     │
 │    [ ] description contains trigger KEYWORDS                            │
