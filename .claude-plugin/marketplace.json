@@ -453,6 +453,23 @@
       ]
     },
     {
+      "name": "verify-patterns",
+      "description": "Review AI agent code for unbounded loops, retries without limits, undefined tools, oversized prompts, and LangGraph cycles with no exit. Use when asked to verify agent patterns, check loops, or check retry limits.",
+      "source": "./dist/plugins/verify-patterns",
+      "strict": false,
+      "skills": [
+        "./skills/verify-patterns"
+      ],
+      "category": "development",
+      "keywords": [
+        "development",
+        "agents",
+        "code-review",
+        "langgraph",
+        "reliability"
+      ]
+    },
+    {
       "name": "game-changing-features",
       "description": "Find 10x product opportunities and high-leverage improvements. Use when user wants strategic product thinking or wants to find high-impact features.",
       "source": "./dist/plugins/game-changing-features",
